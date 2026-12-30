@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juan y Juan Amoblamientos · Cocinas, placares y vestidores a medida</title>
+  <meta name="description" content="Armá tu cocina, placard o vestidor a medida y pedile el presupuesto a Juan. La Plata, CABA, Zona Sur y Zona Norte.">
+  <meta name="theme-color" content="#f2ece3">
+  <!-- Borrador: sacar esta línea al publicar -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/logo-jj.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="script" href="lib/three.min.js">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="logo" href="#inicio" aria-label="Juan y Juan Amoblamientos">
+      <img src="img/logo-jj.png" alt="" width="300" height="340">
+      <span><b>Juan y Juan</b><small>Amoblamientos a medida</small></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#trabajos">Trabajos</a><a href="#proceso">Cómo trabajamos</a><a href="#zona">Zonas</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <div class="hero" id="armador">
+      <div class="hero-txt">
+        <h1 id="titulo">Armá tu cocina a medida y pedile el presupuesto a Juan</h1>
+        <p class="bajada">La ves antes de firmar. Pagás la mitad al firmar y la otra mitad cuando está colocada.</p>
+      </div>
+
+      <div class="escena" id="escena">
+        <span class="cota" id="cota-ancho" aria-hidden="true"></span>
+        <span class="cota" id="cota-lado" aria-hidden="true" hidden></span>
+        <div class="controles">
+          <button type="button" id="gira-izq" aria-label="Girar a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="gira-der" aria-label="Girar a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" id="abrir" aria-pressed="false" hidden>Ver por dentro</button>
+        </div>
+      </div>
+
+      <section class="panel" id="formulario" aria-label="Armá tu mueble y pedí el presupuesto">
+        <div id="bloque-form">
+          <div class="progreso">
+            <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+            <p id="paso-n"></p>
+          </div>
+          <p class="elegida" id="elegida" hidden><img alt="" width="44" height="44"><span></span><button type="button" id="quitar-foto">Quitar</button></p>
+          <form id="form" novalidate>
+            <div id="paso"></div>
+            <p class="error" id="error" role="alert"></p>
+            <div class="nav">
+              <button type="button" class="atras" id="atras" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button type="submit" class="btn" id="enviar">Seguir</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="bloque-listo" hidden>
+          <p class="preg" id="listo-titulo" tabindex="-1">Listo. Falta enviar el mensaje.</p>
+          <pre id="resumen"></pre>
+          <a class="btn btn-wa" id="wa" href="#">Abrir WhatsApp</a>
+          <p class="chico">Después del mensaje, mandale a Juan unas fotos del lugar.</p>
+          <button type="button" class="enlace" data-reiniciar>Cambiar algo</button>
+        </div>
+
+        <div id="bloque-no" hidden>
+          <p class="preg" id="no-titulo" tabindex="-1"></p>
+          <p id="no-texto"></p>
+          <button type="button" class="enlace" data-reiniciar>Cambiar mis respuestas</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="obra">
+      <div>
+        <h2>De una mesada pelada a una cocina completa</h2>
+        <p>Es la misma pared. Mové la línea y mirá qué cambió: alacenas, bajo mesada y mesada de madera, hechos a la medida de ese lugar y colocados por nosotros.</p>
+      </div>
+      <div class="comparador" id="comparador">
+        <img src="img/despues.jpg" alt="La cocina terminada, con alacenas y bajo mesada a medida" width="1465" height="680" loading="lazy" draggable="false">
+        <img class="antes" src="img/antes.jpg" alt="La misma cocina antes, con la mesada sola y la pared sin terminar" width="1465" height="680" loading="lazy" draggable="false">
+        <span class="etq etq-a">Antes</span><span class="etq etq-d">Después</span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+      </div>
+    </section>
+
+    <section class="trabajos" id="trabajos">
+      <div class="cab">
+        <h2>¿Te gusta alguno? Tocalo y arrancá desde ahí</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabajos"></div>
+      </div>
+      <ul id="galeria"></ul>
+      <button type="button" class="btn btn-borde" id="ver-mas">Ver más trabajos</button>
+    </section>
+
+    <section class="proceso" id="proceso">
+      <h2>Qué pasa desde que escribís hasta que está colocado</h2>
+      <p>Juan es el dueño y lleva 30 años en el rubro.</p>
+      <ol>
+        <li><h3>Mandás lo que armaste</h3><p>Con unas fotos del lugar alcanza. No hace falta que nadie vaya a tu casa para empezar.</p></li>
+        <li><h3>Tenés el presupuesto</h3><p>En 1 a 3 días. Si lo señás dentro de los 7 días, el flete va sin cargo.</p></li>
+        <li><h3>Ves cómo va a quedar</h3><p>Te mostramos el diseño y lo ajustamos. Todavía no firmaste ni pagaste nada.</p></li>
+        <li><h3>Firmás y pagás el 50%</h3><p>Juan va a tu casa con su DNI y toma las medidas finas. En el contrato queda qué lleva cada parte y la fecha de entrega.</p></li>
+        <li><h3>Lo colocamos y pagás el otro 50%</h3><p>Entre 30 y 45 días después, según la complejidad. Lo fabricamos y lo colocamos nosotros.</p></li>
+      </ol>
+    </section>
+
+    <section class="comparar">
+      <div>
+        <h2>¿Ya te pasaron otro presupuesto? Revisalo acá</h2>
+        <p>Dos presupuestos de la misma cocina pueden incluir cosas distintas. Marcá lo que dice el tuyo y te decimos qué te falta preguntar.</p>
+      </div>
+      <div>
+        <ul id="lista-comparar"></ul>
+        <div class="resultado" id="resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="zona" id="zona">
+      <h2>¿Llegamos a tu casa?</h2>
+      <div>
+        <label for="loc">Escribí tu localidad</label>
+        <input id="loc" list="locs" autocomplete="address-level2" placeholder="Ej: Quilmes">
+        <datalist id="locs"></datalist>
+        <p id="loc-res" aria-live="polite">Trabajamos en La Plata, CABA, Zona Sur, Zona Norte, Ezeiza y Cañuelas.</p>
+      </div>
+    </section>
+
+    <section class="dudas">
+      <h2>Lo que más preguntan</h2>
+      <div>
+        <details name="faq"><summary>¿Y si doy la seña y no aparecen más?</summary><p>Antes de pagar firmás un contrato con los datos de Juan y copia de su DNI, donde figura todo lo que lleva el mueble y la fecha de entrega. La otra mitad la pagás cuando está colocado.</p></details>
+        <details name="faq"><summary>¿Cuánto sale?</summary><p>Depende de las medidas, la terminación y los herrajes. Con lo que armás acá y unas fotos, Juan te pasa el presupuesto en 1 a 3 días.</p></details>
+        <details name="faq"><summary>¿Lo que armo acá es el diseño final?</summary><p>No, es un boceto para que Juan entienda qué buscás. El diseño lo ves después con él, antes de firmar, y las medidas finas las toma en tu casa.</p></details>
+        <details name="faq"><summary>¿Qué garantía tiene?</summary><p>Cubre los herrajes, la colocación y cualquier falla propia del mueble. Usamos herrajes de primera marca y quedan anotados en el contrato.</p></details>
+      </div>
+    </section>
+
+    <section class="cierre">
+      <h2>Armalo en dos minutos y mandáselo a Juan</h2>
+      <a class="btn" href="#armador">Armar mi mueble</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Juan y Juan Amoblamientos · <a href="https://www.instagram.com/juanyjuan_amoblamientos" target="_blank" rel="noopener">Instagram</a></p>
+    <p>Esta página no guarda tus datos: viajan en el mensaje de WhatsApp que enviás vos.</p>
+  </footer>
+
+  <a class="btn fijo" id="fijo" href="#armador" hidden>Armar mi mueble</a>
+
+  <dialog id="visor" aria-label="Foto del trabajo">
+    <img alt="">
+    <div class="visor-pie">
+      <p></p>
+      <button type="button" class="btn" id="quiero">Quiero algo así</button>
+    </div>
+    <button type="button" class="v-bot v-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="v-bot v-sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="v-bot v-cer" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>
